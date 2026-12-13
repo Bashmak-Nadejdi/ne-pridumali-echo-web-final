@@ -1,0 +1,52 @@
+.teacher-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #fff;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.teacher-card__photo {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-size: 2.25rem;
+  font-weight: 600;
+}
+
+.teacher-card__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.teacher-card__body {
+  padding: 20px;
+}
+
+.teacher-card__role {
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.teacher-card__name {
+  margin-bottom: 6px;
+}
+
+.teacher-card__subject {
+  margin-bottom: 10px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.teacher-card__bio {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: 0.925rem;
+}

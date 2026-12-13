@@ -1,0 +1,29 @@
+.page-header {
+  padding: 40px 0 44px;
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.page-header__crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+  font-size: 0.875rem;
+  color: var(--color-muted);
+}
+
+.page-header__sep {
+  margin: 0 8px;
+  color: #a3abb8;
+}
+
+.page-header h1 {
+  margin-bottom: 12px;
+}
+
+.page-header__subtitle {
+  max-width: 720px;
+  margin: 0;
+  font-size: 1.075rem;
+  color: var(--color-muted);
+}
