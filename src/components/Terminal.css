@@ -1,0 +1,108 @@
+.terminal {
+  width: 100%;
+  border-radius: var(--radius-lg);
+  background: var(--color-code-bg);
+  border: 1px solid #1f2a3c;
+  box-shadow: 0 20px 40px rgba(15, 27, 45, 0.18);
+  overflow: hidden;
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+}
+
+.terminal__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 12px 16px;
+  background: #182233;
+}
+
+.terminal__dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #3a4659;
+}
+
+.terminal__title {
+  margin-left: 10px;
+  color: #8a96aa;
+  font-size: 0.8rem;
+}
+
+.terminal__body {
+  overflow-x: auto;
+  min-height: 380px;
+  padding: 18px 20px 22px;
+}
+
+.terminal__line {
+  min-height: 1.6em;
+  margin: 0 0 2px;
+  color: #c9d3e3;
+  white-space: pre;
+}
+
+.terminal__line--command {
+  margin-top: 8px;
+}
+
+.terminal__line--output {
+  color: #6fcf97;
+}
+
+.token--comment {
+  color: #6b778c;
+  font-style: italic;
+}
+
+.token--keyword {
+  color: #c792ea;
+}
+
+.token--string {
+  color: #c3e88d;
+}
+
+.token--func {
+  color: #82aaff;
+}
+
+.token--type {
+  color: #ffcb6b;
+}
+
+.token--name {
+  color: #e6edf6;
+}
+
+.terminal__prompt {
+  color: #6ea8fe;
+}
+
+.terminal__cursor {
+  display: inline-block;
+  width: 8px;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  background: #c9d3e3;
+  animation: terminal-blink 1s steps(1) infinite;
+}
+
+@keyframes terminal-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .terminal {
+    font-size: 0.7rem;
+  }
+
+  .terminal__body {
+    min-height: 300px;
+    padding: 14px 14px 18px;
+  }
+}
