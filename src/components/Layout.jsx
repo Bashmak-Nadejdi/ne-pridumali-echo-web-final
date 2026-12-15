@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
+import useReveal from '../hooks/useReveal.js'
 
 export default function Layout() {
   const { pathname } = useLocation()
@@ -10,10 +11,12 @@ export default function Layout() {
     window.scrollTo(0, 0)
   }, [pathname])
 
+  useReveal(pathname)
+
   return (
     <div className="layout">
       <Header />
-      <main className="layout__main">
+      <main className="layout__main page-enter" key={pathname}>
         <Outlet />
       </main>
       <Footer />
