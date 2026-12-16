@@ -39,3 +39,10 @@ export const studyPath = [
   { id: 2, year: '2 курс', title: 'Профессия', text: 'Java, структуры данных, мобильная разработка, информационная безопасность, IELTS.' },
   { id: 3, year: '3 курс', title: 'Углубление', text: 'Профессиональные предметы на продвинутом уровне и производственная практика.' },
 ]
+
+export const gallery = [
+  { id: 1, src: '/photos/students-laptops.jpg', alt: 'Двое студентов работают за ноутбуками на диване в холле колледжа' },
+  { id: 2, src: '/photos/student-coding.jpg', alt: 'Студент пишет код за ноутбуком' },
+  { id: 3, src: '/photos/students-class.jpg', alt: 'Студенты вместе разбирают задачу на паре' },
+  { id: 4, src: '/photos/student-portrait.jpg', alt: 'Студентка с ноутбуком в руках' },
+]
