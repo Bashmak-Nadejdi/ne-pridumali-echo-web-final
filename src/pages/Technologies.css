@@ -1,0 +1,10 @@
+.tech-group + .tech-group {
+  margin-top: 48px;
+}
+
+.tech-group__title {
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 1.35rem;
+}

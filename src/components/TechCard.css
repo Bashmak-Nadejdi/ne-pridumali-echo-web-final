@@ -1,0 +1,38 @@
+.tech-card {
+  display: flex;
+  gap: 16px;
+  height: 100%;
+  padding: 20px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 6px 20px rgba(58, 99, 160, 0.06);
+  border-radius: var(--radius-lg);
+}
+
+.tech-card__name {
+  margin-bottom: 6px;
+}
+
+.tech-card__purpose {
+  margin-bottom: 10px;
+  color: var(--color-muted);
+  font-size: 0.925rem;
+}
+
+.tech-card__year {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.tech-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin: 0;
+  font-size: 0.8rem;
+}
+
+.tech-card__subject {
+  color: var(--color-muted);
+}

@@ -2,7 +2,10 @@ import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Terminal from '../components/Terminal.jsx'
 import Card from '../components/Card.jsx'
-import { heroFacts, reasons, studyPath, gallery } from '../data/home.js'
+import Roadmap from '../components/Roadmap.jsx'
+import { heroFacts, reasons, gallery } from '../data/home.js'
+import { curriculum } from '../data/curriculum.js'
+import { technologies } from '../data/technologies.js'
 import { terminalLines } from '../data/terminal.js'
 import { college } from '../data/site.js'
 import './Home.css'
@@ -82,20 +85,12 @@ export default function Home() {
       <section className="section">
         <div className="container">
           <div className="section__head">
-            <h2>Три года — три шага</h2>
-            <p>Каждый курс добавляет новый уровень: от первых программ до работы в команде над продуктом.</p>
+            <h2>Дорожная карта обучения</h2>
+            <p>Нажмите на курс и посмотрите, какие предметы и технологии изучают в этом году.</p>
           </div>
-          <ol className="study-path">
-            {studyPath.map((step) => (
-              <li key={step.id} className="study-path__step">
-                <span className="study-path__year">{step.year}</span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
+          <Roadmap years={curriculum} technologies={technologies} />
           <Link to="/curriculum" className="home__more">
-            Подробный учебный план <ArrowRight size={16} aria-hidden="true" />
+            Все предметы по курсам <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </section>
