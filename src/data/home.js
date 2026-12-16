@@ -33,3 +33,11 @@ export const reasons = [
     text: 'Учат работать с AI-инструментами и проходить производственную практику.',
   },
 ]
+
+
+export const gallery = [
+  { id: 1, src: '/photos/students-laptops.jpg', alt: 'Двое студентов работают за ноутбуками на диване в холле колледжа' },
+  { id: 2, src: '/photos/student-coding.jpg', alt: 'Студент пишет код за ноутбуком' },
+  { id: 3, src: '/photos/students-class.jpg', alt: 'Студенты вместе разбирают задачу на паре' },
+  { id: 4, src: '/photos/student-portrait.jpg', alt: 'Студентка с ноутбуком в руках' },
+]
