@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { MapPin, Phone, Mail, Clock } from 'lucide-react'
+import { MapPin, Phone, Clock } from 'lucide-react'
+import SocialIcon from './SocialIcon.jsx'
 import Logo from './Logo.jsx'
 import { navLinks, contacts, socials, authors } from '../data/site.js'
 import './Footer.css'
@@ -44,13 +45,15 @@ export default function Footer() {
           <ul className="footer__contacts">
             <li><MapPin size={16} aria-hidden="true" />{contacts.address}</li>
             <li><Phone size={16} aria-hidden="true" /><a href={contacts.phoneHref}>{contacts.phone}</a></li>
-            <li><Mail size={16} aria-hidden="true" /><a href={contacts.emailHref}>{contacts.email}</a></li>
             <li><Clock size={16} aria-hidden="true" />{contacts.hours}</li>
           </ul>
           <ul className="footer__socials">
             {socials.map((social) => (
               <li key={social.id}>
-                <a href={social.href} target="_blank" rel="noreferrer">{social.label}</a>
+                <a href={social.href} target="_blank" rel="noreferrer">
+                  <SocialIcon icon={social.icon} />
+                  {social.label}
+                </a>
               </li>
             ))}
           </ul>

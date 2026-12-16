@@ -1,8 +1,9 @@
 import { useLocation } from 'react-router-dom'
-import { MapPin, Phone, Mail, Clock, ExternalLink } from 'lucide-react'
+import { MapPin, Phone, Clock, ExternalLink } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import ContactForm from '../components/ContactForm.jsx'
 import Accordion from '../components/Accordion.jsx'
+import SocialIcon from '../components/SocialIcon.jsx'
 import { contacts, socials } from '../data/site.js'
 import { faq } from '../data/faq.js'
 import './Contacts.css'
@@ -10,7 +11,6 @@ import './Contacts.css'
 const contactItems = [
   { id: 'address', icon: MapPin, label: 'Адрес', value: contacts.address },
   { id: 'phone', icon: Phone, label: 'Телефон', value: contacts.phone, href: contacts.phoneHref },
-  { id: 'email', icon: Mail, label: 'Email', value: contacts.email, href: contacts.emailHref },
   { id: 'hours', icon: Clock, label: 'Часы работы', value: contacts.hours },
 ]
 
@@ -46,6 +46,7 @@ export default function Contacts() {
               {socials.map((social) => (
                 <li key={social.id}>
                   <a href={social.href} target="_blank" rel="noreferrer">
+                    <SocialIcon icon={social.icon} size={18} />
                     {social.label}: {social.value}
                   </a>
                 </li>

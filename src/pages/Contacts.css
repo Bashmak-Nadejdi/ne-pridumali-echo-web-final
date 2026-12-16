@@ -40,6 +40,12 @@
   font-size: 0.925rem;
 }
 
+.contacts__socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
 .contacts__map {
   height: 280px;
   border: 1px solid var(--color-border);

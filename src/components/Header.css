@@ -28,6 +28,15 @@
   gap: 24px;
 }
 
+.header__top-social {
+  opacity: 0.85;
+  transition: opacity 0.15s;
+}
+
+.header__top-social:hover {
+  opacity: 1;
+}
+
 .header__top-quiz {
   text-decoration: underline;
   text-underline-offset: 3px;

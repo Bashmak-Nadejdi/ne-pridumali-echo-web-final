@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
-import { Menu, X, Phone, Mail, CalendarDays, ClipboardCheck } from 'lucide-react'
+import { Menu, X, Phone, CalendarDays, ClipboardCheck } from 'lucide-react'
 import Logo from './Logo.jsx'
-import { navLinks, contacts, college } from '../data/site.js'
+import SocialIcon from './SocialIcon.jsx'
+import { navLinks, contacts, college, socials } from '../data/site.js'
 import './Header.css'
 
 export default function Header() {
@@ -39,10 +40,19 @@ export default function Header() {
               <Phone size={15} aria-hidden="true" />
               {contacts.phone}
             </a>
-            <a className="header__top-item" href={contacts.emailHref}>
-              <Mail size={15} aria-hidden="true" />
-              {contacts.email}
-            </a>
+            {socials.map((social) => (
+              <a
+                key={social.id}
+                className="header__top-item header__top-social"
+                href={social.href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={social.label}
+                title={social.label}
+              >
+                <SocialIcon icon={social.icon} size={15} />
+              </a>
+            ))}
           </div>
         </div>
       </div>
