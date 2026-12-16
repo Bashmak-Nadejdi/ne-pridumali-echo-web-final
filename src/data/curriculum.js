@@ -25,6 +25,10 @@ const S = {
   graphics: { ru: 'Компьютерная графика и мультимедиа', ky: 'Компьютердик графика жана мультимедиа', en: 'Computer Graphics and Multimedia' },
   proMath: { ru: 'Профессиональная математика', ky: 'Кесиптик математика', en: 'Professional Mathematics' },
   practice: { ru: 'Производственная практика', ky: 'Өндүрүштүк практика', en: 'Industrial Practice' },
+  internship: { ru: 'Производственная практика', ky: 'Өндүрүштүк практика', en: 'Industrial Internship' },
+  softDev2: { ru: 'Разработка программного обеспечения 2', ky: 'Программалык камсыздоону иштеп чыгуу 2', en: 'Software Development 2' },
+  mobileApp: { ru: 'Мобильные приложения', ky: 'Мобилдик тиркемелер', en: 'Mobile App' },
+  techMeans: { ru: 'Технические средства информатизации', ky: 'Маалыматташтыруунун техникалык каражаттары', en: 'Technical Means of Informatisation' },
   ieltsLS: { ru: 'IELTS: аудирование и говорение', ky: 'IELTS: угуу жана сүйлөө', en: 'IELTS Listening and Speaking' },
   ieltsRW: { ru: 'IELTS: чтение и письмо', ky: 'IELTS: окуу жана жазуу', en: 'IELTS Reading and Writing' },
   generalEng: { ru: 'Общий английский: чтение и письмо', ky: 'Жалпы англис тили: окуу жана жазуу', en: 'General English Reading and Writing' },
@@ -88,29 +92,25 @@ export const curriculum = [
       { id: 'languages', name: G.languages, subjects: [S.ieltsLS, S.ieltsRW, S.generalEng, S.russian, S.kyrgyzLangLit] },
     ],
   },
-  // TODO: заменить на реальные данные — программа 3 курса (пока повторяет профессиональные предметы 2 курса)
+  // Предметы 3 курса — по расписанию группы SE (Software Engineering)
   {
     year: 3,
     title: { ru: 'Углубление', ky: 'Тереңдетүү', en: 'Advanced' },
-    note: {
-      ru: 'Программа 3 курса уточняется. Продолжаются профессиональные предметы второго курса на более глубоком уровне.',
-      ky: '3-курстун программасы такталууда. Экинчи курстун кесиптик сабактары тереңирээк деңгээлде уланат.',
-      en: 'The year 3 programme is still being finalised. Second-year professional subjects continue at a deeper level.',
-    },
     focus: {
-      ru: 'Профессиональные предметы на продвинутом уровне и производственная практика.',
-      ky: 'Жогорку деңгээлдеги кесиптик сабактар жана өндүрүштүк практика.',
-      en: 'Professional subjects at an advanced level and an industrial internship.',
+      ru: 'Структуры данных, разработка программного обеспечения, мобильные приложения, технические средства информатизации, компьютерная графика и производственная практика.',
+      ky: 'Маалымат структуралары, программалык камсыздоону иштеп чыгуу, мобилдик тиркемелер, маалыматташтыруунун техникалык каражаттары, компьютердик графика жана өндүрүштүк практика.',
+      en: 'Data structures, software development, mobile apps, technical means of informatisation, computer graphics and an industrial internship.',
     },
     skills: [
-      { ru: 'Разрабатывать более сложные Java- и мобильные приложения', ky: 'Татаалыраак Java жана мобилдик тиркемелерди иштеп чыгуу', en: 'Build more complex Java and mobile apps' },
-      { ru: 'Работать в команде по процессам программной инженерии', ky: 'Программалык инженериянын процесстери боюнча командада иштөө', en: 'Work in a team using software engineering processes' },
+      { ru: 'Разрабатывать более сложные программы и мобильные приложения', ky: 'Татаалыраак программаларды жана мобилдик тиркемелерди иштеп чыгуу', en: 'Build more complex programs and mobile apps' },
+      { ru: 'Выбирать подходящие структуры данных для задачи', ky: 'Маселеге ылайыктуу маалымат структураларын тандоо', en: 'Choose the right data structures for a task' },
+      { ru: 'Разбираться в технических средствах информатизации', ky: 'Маалыматташтыруунун техникалык каражаттарын түшүнүү', en: 'Understand the technical means of informatisation' },
       { ru: 'Применять знания на производственной практике', ky: 'Билимди өндүрүштүк практикада колдонуу', en: 'Apply knowledge during an industrial internship' },
     ],
     groups: [
-      { id: 'dev', name: G.dev, subjects: [S.java, S.ds, S.se, S.mobile, S.ai] },
-      { id: 'systems', name: G.systems, subjects: [S.security, S.graphics] },
-      { id: 'practice', name: G.practice, subjects: [S.practice] },
+      { id: 'dev', name: G.dev, subjects: [S.ds, S.softDev2, S.mobileApp] },
+      { id: 'systems', name: G.systems, subjects: [S.techMeans, S.graphics] },
+      { id: 'practice', name: G.practice, subjects: [S.internship] },
     ],
   },
 ]

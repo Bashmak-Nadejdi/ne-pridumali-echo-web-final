@@ -44,7 +44,7 @@ export const technologies = [
     },
   },
   {
-    id: 5, name: { ru: 'AI-ассистенты', ky: 'AI-жардамчылар', en: 'AI assistants' }, icon: Sparkles, color: '#7c3aed', category: 'programming', years: [2, 3], subject: 'AI Tools',
+    id: 5, name: { ru: 'AI-ассистенты', ky: 'AI-жардамчылар', en: 'AI assistants' }, icon: Sparkles, color: '#7c3aed', category: 'programming', years: [2], subject: 'AI Tools',
     purpose: {
       ru: 'Нейросети для поиска ошибок, объяснения кода и документации. Учат пользоваться ими с умом.',
       ky: 'Каталарды издөө, кодду жана документацияны түшүндүрүү үчүн нейрон тармактары. Аларды акылга салып колдонууга үйрөтөт.',
@@ -84,7 +84,7 @@ export const technologies = [
     },
   },
   {
-    id: 10, name: 'Linux', icon: siLinux, color: '#333333', category: 'systems', years: [2, 3], subject: 'Computer and Computing Systems Architecture',
+    id: 10, name: 'Linux', icon: siLinux, color: '#333333', category: 'systems', years: [2], subject: 'Computer and Computing Systems Architecture',
     purpose: {
       ru: 'Операционная система серверов: как устроены процессы, файлы и права доступа.',
       ky: 'Серверлердин операциялык системасы: процесстер, файлдар жана кирүү укуктары кантип иштейт.',
@@ -92,7 +92,7 @@ export const technologies = [
     },
   },
   {
-    id: 11, name: 'Wireshark', icon: siWireshark, category: 'systems', years: [2, 3], subject: 'Information Security',
+    id: 11, name: 'Wireshark', icon: siWireshark, category: 'systems', years: [2], subject: 'Information Security',
     purpose: {
       ru: 'Анализ сетевого трафика: видно, какие данные уходят по сети и где они незащищены.',
       ky: 'Тармак трафигин талдоо: тармак аркылуу кандай маалыматтар кетип жатканы жана алар кайсы жерде корголбогону көрүнөт.',
