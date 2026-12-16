@@ -28,6 +28,12 @@
   gap: 24px;
 }
 
+.header__top-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
 .header__top-social {
   opacity: 0.85;
   transition: opacity 0.15s;
@@ -77,6 +83,14 @@
   font-size: 0.9rem;
   font-weight: 500;
   white-space: nowrap;
+}
+
+/* Кыргызские названия разделов длиннее — чуть плотнее, чтобы меню влезло в 1280px */
+@media (min-width: 1280px) {
+  html[lang='ky'] .header__link {
+    padding-inline: 3px;
+    font-size: 0.86rem;
+  }
 }
 
 .header__link:hover {
@@ -150,7 +164,7 @@
   }
 
   .header__top-inner {
-    justify-content: center;
+    justify-content: space-between;
   }
 
   .header__top-contacts {

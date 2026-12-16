@@ -2,27 +2,34 @@ import { useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import CategoryFilter from '../components/CategoryFilter.jsx'
 import ProjectCard from '../components/ProjectCard.jsx'
-import { projects } from '../data/projects.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { projects, projectCategories } from '../data/projects.js'
 
-const ALL = 'Все'
+const TEXT = {
+  title: { ru: 'Проекты студентов', ky: 'Студенттердин долбоорлору', en: 'Student projects' },
+  subtitle: {
+    ru: 'Работы, которые студенты сделали на занятиях, хакатонах и стажировках.',
+    ky: 'Студенттер сабактарда, хакатондордо жана стажировкаларда жасаган иштер.',
+    en: 'Work students created in class, at hackathons and during internships.',
+  },
+  found: { ru: 'Найдено проектов', ky: 'Табылган долбоорлор', en: 'Projects found' },
+}
 
 export default function Projects() {
-  const [category, setCategory] = useState(ALL)
+  const { t } = useLang()
+  const [category, setCategory] = useState('all')
 
-  const categories = [...new Set(projects.map((project) => project.category))]
-  const visibleProjects =
-    category === ALL ? projects : projects.filter((project) => project.category === category)
+  const visibleProjects = category === 'all' ? projects : projects.filter((project) => project.category === category)
 
   return (
     <>
-      <PageHeader
-        title="Проекты студентов"
-        subtitle="Работы, которые студенты сделали на занятиях, хакатонах и стажировках."
-      />
+      <PageHeader title={TEXT.title} subtitle={TEXT.subtitle} />
       <section className="section">
         <div className="container">
-          <CategoryFilter categories={categories} active={category} onChange={setCategory} allLabel={ALL} />
-          <p className="muted">Найдено проектов: {visibleProjects.length}</p>
+          <CategoryFilter categories={projectCategories} active={category} onChange={setCategory} />
+          <p className="muted">
+            {t(TEXT.found)}: {visibleProjects.length}
+          </p>
           <div className="grid grid--3">
             {visibleProjects.map((project) => (
               <ProjectCard

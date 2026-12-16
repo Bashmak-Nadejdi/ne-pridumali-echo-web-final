@@ -3,11 +3,15 @@ import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, Phone, CalendarDays, ClipboardCheck } from 'lucide-react'
 import Logo from './Logo.jsx'
 import ThemeToggle from './ThemeToggle.jsx'
+import LanguageSwitcher from './LanguageSwitcher.jsx'
 import SocialIcon from './SocialIcon.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import { navLinks, contacts, college, socials } from '../data/site.js'
+import { ui } from '../data/ui.js'
 import './Header.css'
 
 export default function Header() {
+  const { t } = useLang()
   const [isOpen, setIsOpen] = useState(false)
 
   function closeMenu() {
@@ -29,31 +33,34 @@ export default function Header() {
           <div className="header__top-group">
             <span className="header__top-item">
               <CalendarDays size={15} aria-hidden="true" />
-              Приём заявок {college.admissionDeadline}
+              {t(ui.admissionOpen)} {t(college.admissionDeadline)}
             </span>
             <Link to="/quiz" className="header__top-item header__top-quiz" onClick={closeMenu}>
               <ClipboardCheck size={15} aria-hidden="true" />
-              Тест: подходит ли тебе программирование?
+              {t(ui.quizTeaser)}
             </Link>
           </div>
-          <div className="header__top-contacts">
-            <a className="header__top-item" href={contacts.phoneHref}>
-              <Phone size={15} aria-hidden="true" />
-              {contacts.phone}
-            </a>
-            {socials.map((social) => (
-              <a
-                key={social.id}
-                className="header__top-item header__top-social"
-                href={social.href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={social.label}
-                title={social.label}
-              >
-                <SocialIcon icon={social.icon} size={15} />
+          <div className="header__top-right">
+            <div className="header__top-contacts">
+              <a className="header__top-item" href={contacts.phoneHref}>
+                <Phone size={15} aria-hidden="true" />
+                {contacts.phone}
               </a>
-            ))}
+              {socials.map((social) => (
+                <a
+                  key={social.id}
+                  className="header__top-item header__top-social"
+                  href={social.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={social.label}
+                  title={social.label}
+                >
+                  <SocialIcon icon={social.icon} size={15} />
+                </a>
+              ))}
+            </div>
+            <LanguageSwitcher />
           </div>
         </div>
       </div>
@@ -70,13 +77,13 @@ export default function Header() {
                   onClick={closeMenu}
                   className={({ isActive }) => (isActive ? 'header__link header__link--active' : 'header__link')}
                 >
-                  {link.label}
+                  {t(link.label)}
                 </NavLink>
               </li>
             ))}
           </ul>
           <Link to="/admission" className="btn btn--primary header__cta" onClick={closeMenu}>
-            Поступить
+            {t(ui.apply)}
           </Link>
         </nav>
 
@@ -85,7 +92,7 @@ export default function Header() {
         <button
           type="button"
           className="header__burger"
-          aria-label={isOpen ? 'Закрыть меню' : 'Открыть меню'}
+          aria-label={t(isOpen ? ui.closeMenu : ui.openMenu)}
           aria-expanded={isOpen}
           aria-controls="main-nav"
           onClick={() => setIsOpen(!isOpen)}

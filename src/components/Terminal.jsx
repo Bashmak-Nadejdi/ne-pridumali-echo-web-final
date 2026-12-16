@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import './Terminal.css'
 
 const TYPING_SPEED = 30
@@ -23,6 +24,7 @@ function sliceTokens(tokens, count) {
 }
 
 export default function Terminal({ lines, title = 'terminal' }) {
+  const { t } = useLang()
   const [lineIndex, setLineIndex] = useState(0)
   const [charIndex, setCharIndex] = useState(0)
 
@@ -49,7 +51,7 @@ export default function Terminal({ lines, title = 'terminal' }) {
   const visibleLines = lines.slice(0, lineIndex + 1)
 
   return (
-    <div className="terminal" role="img" aria-label="Анимация: в терминале печатается и запускается программа на Java">
+    <div className="terminal" role="img" aria-label={t({ ru: 'Анимация: в терминале печатается и запускается программа на Java', ky: 'Анимация: терминалда Java программасы терилип, иштетилет', en: 'Animation: a Java program is typed and run in a terminal' })}>
       <div className="terminal__bar">
         <span className="terminal__dot" />
         <span className="terminal__dot" />

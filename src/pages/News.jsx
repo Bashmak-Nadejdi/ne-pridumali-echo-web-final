@@ -2,23 +2,29 @@ import { useState } from 'react'
 import PageHeader from '../components/PageHeader.jsx'
 import CategoryFilter from '../components/CategoryFilter.jsx'
 import NewsCard from '../components/NewsCard.jsx'
-import { news } from '../data/news.js'
+import { news, newsCategories } from '../data/news.js'
 
-const ALL = 'Все'
+const TEXT = {
+  title: { ru: 'Новости и события', ky: 'Жаңылыктар жана иш-чаралар', en: 'News and events' },
+  subtitle: {
+    ru: 'Хакатоны, лекции, достижения студентов и дни открытых дверей.',
+    ky: 'Хакатондор, лекциялар, студенттердин жетишкендиктери жана ачык эшиктер күндөрү.',
+    en: 'Hackathons, lectures, student achievements and open days.',
+  },
+}
 
 export default function News() {
-  const [category, setCategory] = useState(ALL)
+  const [category, setCategory] = useState('all')
 
-  const categories = [...new Set(news.map((item) => item.category))]
   const sortedNews = [...news].sort((a, b) => b.date.localeCompare(a.date))
-  const visibleNews = category === ALL ? sortedNews : sortedNews.filter((item) => item.category === category)
+  const visibleNews = category === 'all' ? sortedNews : sortedNews.filter((item) => item.category === category)
 
   return (
     <>
-      <PageHeader title="Новости и события" subtitle="Хакатоны, лекции, достижения студентов и дни открытых дверей." />
+      <PageHeader title={TEXT.title} subtitle={TEXT.subtitle} />
       <section className="section">
         <div className="container">
-          <CategoryFilter categories={categories} active={category} onChange={setCategory} allLabel={ALL} />
+          <CategoryFilter categories={newsCategories} active={category} onChange={setCategory} />
           <div className="grid grid--2">
             {visibleNews.map((item) => (
               <NewsCard

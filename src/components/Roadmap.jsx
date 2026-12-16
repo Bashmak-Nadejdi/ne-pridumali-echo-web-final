@@ -1,9 +1,19 @@
 import { useState } from 'react'
 import { Check, Info, ArrowLeft, ArrowRight } from 'lucide-react'
 import TechIcon from './TechIcon.jsx'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { ui, courseLabel } from '../data/ui.js'
 import './Roadmap.css'
 
+const TEXT = {
+  choose: { ru: 'Выберите курс', ky: 'Курсту тандаңыз', en: 'Choose a year' },
+  studies: { ru: 'Что изучают в этом году', ky: 'Бул жылы эмне окушат', en: 'What you study this year' },
+  skills: { ru: 'Чему научишься', ky: 'Эмнени үйрөнөсүң', en: 'What you will learn' },
+  tech: { ru: 'Технологии', ky: 'Технологиялар', en: 'Technologies' },
+}
+
 export default function Roadmap({ years, technologies }) {
+  const { t, lang } = useLang()
   const [selectedIndex, setSelectedIndex] = useState(0)
   const current = years[selectedIndex]
   const currentTech = technologies.filter((tech) => tech.years.includes(current.year))
@@ -15,7 +25,7 @@ export default function Roadmap({ years, technologies }) {
         <div className="roadmap__line" aria-hidden="true">
           <div className="roadmap__line-fill" style={{ width: `${progress}%` }} />
         </div>
-        <ol className="roadmap__stops" role="tablist" aria-label="Выберите курс">
+        <ol className="roadmap__stops" role="tablist" aria-label={t(TEXT.choose)}>
           {years.map((item, index) => {
             const state = index === selectedIndex ? 'active' : index < selectedIndex ? 'passed' : 'next'
 
@@ -31,8 +41,8 @@ export default function Roadmap({ years, technologies }) {
                   onClick={() => setSelectedIndex(index)}
                 >
                   <span className="roadmap__number">{item.year}</span>
-                  <span className="roadmap__course">{item.year} курс</span>
-                  <span className="roadmap__title">{item.title}</span>
+                  <span className="roadmap__course">{courseLabel(item.year, lang)}</span>
+                  <span className="roadmap__title">{t(item.title)}</span>
                 </button>
               </li>
             )
@@ -43,29 +53,29 @@ export default function Roadmap({ years, technologies }) {
       <div className="roadmap__panel" role="tabpanel" id="roadmap-panel" aria-labelledby={`roadmap-tab-${current.year}`}>
         <div className="roadmap__head">
           <h3>
-            {current.year} курс · {current.title}
+            {courseLabel(current.year, lang)} · {t(current.title)}
           </h3>
-          <p>{current.focus}</p>
+          <p>{t(current.focus)}</p>
           {current.note && (
             <p className="roadmap__note">
               <Info size={16} aria-hidden="true" />
-              {current.note}
+              {t(current.note)}
             </p>
           )}
         </div>
 
         <div className="roadmap__body">
           <div>
-            <h4 className="roadmap__subhead">Что изучают в этом году</h4>
+            <h4 className="roadmap__subhead">{t(TEXT.studies)}</h4>
             <div className="roadmap__groups">
               {current.groups.map((group) => (
-                <div key={group.name} className="roadmap__group">
-                  <p className="roadmap__group-name">{group.name}</p>
+                <div key={group.id} className="roadmap__group">
+                  <p className="roadmap__group-name">{t(group.name)}</p>
                   <ul className="roadmap__subjects">
                     {group.subjects.map((subject) => (
                       <li key={subject.en}>
-                        {subject.ru}
-                        <span lang="en">{subject.en}</span>
+                        {t(subject)}
+                        {lang !== 'en' && <span lang="en">{subject.en}</span>}
                       </li>
                     ))}
                   </ul>
@@ -75,22 +85,22 @@ export default function Roadmap({ years, technologies }) {
           </div>
 
           <div className="roadmap__side">
-            <h4 className="roadmap__subhead">Чему научишься</h4>
+            <h4 className="roadmap__subhead">{t(TEXT.skills)}</h4>
             <ul className="roadmap__skills">
               {current.skills.map((skill) => (
-                <li key={skill}>
+                <li key={skill.en}>
                   <Check size={16} aria-hidden="true" />
-                  {skill}
+                  {t(skill)}
                 </li>
               ))}
             </ul>
 
-            <h4 className="roadmap__subhead">Технологии</h4>
+            <h4 className="roadmap__subhead">{t(TEXT.tech)}</h4>
             <ul className="roadmap__tech">
               {currentTech.map((tech) => (
                 <li key={tech.id}>
-                  <TechIcon icon={tech.icon} color={tech.color} size={18} title={tech.name} small />
-                  {tech.name}
+                  <TechIcon icon={tech.icon} color={tech.color} size={18} title={t(tech.name)} small />
+                  {t(tech.name)}
                 </li>
               ))}
             </ul>
@@ -104,7 +114,7 @@ export default function Roadmap({ years, technologies }) {
             disabled={selectedIndex === 0}
             onClick={() => setSelectedIndex(selectedIndex - 1)}
           >
-            <ArrowLeft size={16} aria-hidden="true" /> {selectedIndex > 0 ? `${years[selectedIndex - 1].year} курс` : 'Назад'}
+            <ArrowLeft size={16} aria-hidden="true" /> {selectedIndex > 0 ? courseLabel(years[selectedIndex - 1].year, lang) : t(ui.back)}
           </button>
           <button
             type="button"
@@ -112,7 +122,7 @@ export default function Roadmap({ years, technologies }) {
             disabled={selectedIndex === years.length - 1}
             onClick={() => setSelectedIndex(selectedIndex + 1)}
           >
-            {selectedIndex < years.length - 1 ? `${years[selectedIndex + 1].year} курс` : 'Далее'} <ArrowRight size={16} aria-hidden="true" />
+            {selectedIndex < years.length - 1 ? courseLabel(years[selectedIndex + 1].year, lang) : t(ui.next)} <ArrowRight size={16} aria-hidden="true" />
           </button>
         </div>
       </div>

@@ -1,9 +1,29 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowLeft, Check, TrendingUp } from 'lucide-react'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { ui } from '../data/ui.js'
 import './Quiz.css'
 
+const TEXT = {
+  score: {
+    ru: (score, max) => `${score} из ${max} баллов`,
+    ky: (score, max) => `${max} упайдан ${score}`,
+    en: (score, max) => `${score} of ${max} points`,
+  },
+  progress: {
+    ru: (n, total) => `Вопрос ${n} из ${total}`,
+    ky: (n, total) => `${total} суроонун ${n}-си`,
+    en: (n, total) => `Question ${n} of ${total}`,
+  },
+  strengths: { ru: 'Твои сильные стороны', ky: 'Сенин күчтүү жактарың', en: 'Your strengths' },
+  improve: { ru: 'Что можно развить', ky: 'Эмнени өнүктүрсө болот', en: 'What you can develop' },
+  restart: { ru: 'Пройти заново', ky: 'Кайра тапшыруу', en: 'Start again' },
+  result: { ru: 'Узнать результат', ky: 'Жыйынтыкты билүү', en: 'See my result' },
+}
+
 export default function Quiz({ questions, results }) {
+  const { t, lang } = useLang()
   const [current, setCurrent] = useState(0)
   const [answers, setAnswers] = useState([])
   const [isFinished, setIsFinished] = useState(false)
@@ -53,22 +73,22 @@ export default function Quiz({ questions, results }) {
           </div>
           <div>
             <p className="quiz__score">
-              {score} из {maxScore} баллов
+              {(TEXT.score[lang] ?? TEXT.score.ru)(score, maxScore)}
             </p>
-            <h2>{result.title}</h2>
-            <p className="quiz__result-text">{result.text}</p>
+            <h2>{t(result.title)}</h2>
+            <p className="quiz__result-text">{t(result.text)}</p>
           </div>
         </div>
 
         <div className="quiz__traits">
           {strengths.length > 0 && (
             <div>
-              <h3>Твои сильные стороны</h3>
+              <h3>{t(TEXT.strengths)}</h3>
               <ul>
                 {strengths.map((item) => (
                   <li key={item.id}>
                     <Check size={16} aria-hidden="true" />
-                    {item.trait}
+                    {t(item.trait)}
                   </li>
                 ))}
               </ul>
@@ -76,12 +96,12 @@ export default function Quiz({ questions, results }) {
           )}
           {toImprove.length > 0 && (
             <div>
-              <h3>Что можно развить</h3>
+              <h3>{t(TEXT.improve)}</h3>
               <ul>
                 {toImprove.map((item) => (
                   <li key={item.id}>
                     <TrendingUp size={16} aria-hidden="true" />
-                    {item.trait}
+                    {t(item.trait)}
                   </li>
                 ))}
               </ul>
@@ -91,13 +111,13 @@ export default function Quiz({ questions, results }) {
 
         <div className="quiz__actions">
           <Link to="/admission" className="btn btn--primary">
-            Поступить
+            {t(ui.apply)}
           </Link>
           <Link to="/curriculum" className="btn btn--outline">
-            Учебный план
+            {t(ui.curriculum)}
           </Link>
           <button type="button" className="btn btn--outline" onClick={restart}>
-            Пройти заново
+            {t(TEXT.restart)}
           </button>
         </div>
       </div>
@@ -110,19 +130,19 @@ export default function Quiz({ questions, results }) {
     <div className="quiz">
       <div className="quiz__progress">
         <span>
-          Вопрос {current + 1} из {questions.length}
+          {(TEXT.progress[lang] ?? TEXT.progress.ru)(current + 1, questions.length)}
         </span>
         <div className="quiz__bar" aria-hidden="true">
           <div className="quiz__bar-fill" style={{ width: `${progress}%` }} />
         </div>
       </div>
 
-      <h2 className="quiz__question">{question.text}</h2>
+      <h2 className="quiz__question">{t(question.text)}</h2>
 
-      <div className="quiz__options" role="radiogroup" aria-label={question.text}>
+      <div className="quiz__options" role="radiogroup" aria-label={t(question.text)}>
         {question.options.map((option, index) => (
           <button
-            key={option.text}
+            key={index}
             type="button"
             role="radio"
             aria-checked={selected === index}
@@ -130,17 +150,17 @@ export default function Quiz({ questions, results }) {
             onClick={() => selectAnswer(index)}
           >
             <span className="quiz__radio" aria-hidden="true" />
-            {option.text}
+            {t(option.text)}
           </button>
         ))}
       </div>
 
       <div className="quiz__nav">
         <button type="button" className="btn btn--outline" onClick={goBack} disabled={current === 0}>
-          <ArrowLeft size={16} aria-hidden="true" /> Назад
+          <ArrowLeft size={16} aria-hidden="true" /> {t(ui.back)}
         </button>
         <button type="button" className="btn btn--primary" onClick={goNext} disabled={selected === undefined}>
-          {current + 1 === questions.length ? 'Узнать результат' : 'Далее'}
+          {t(current + 1 === questions.length ? TEXT.result : ui.next)}
         </button>
       </div>
     </div>

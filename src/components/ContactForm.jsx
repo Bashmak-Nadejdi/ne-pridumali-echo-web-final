@@ -1,9 +1,41 @@
 import { useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { validateForm } from '../utils/validateForm.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
 import './ContactForm.css'
 
-const TOPICS = ['Поступление', 'Учёба на направлении', 'Стажировки и партнёрство', 'Другое']
+const TOPICS = [
+  { id: 'admission', label: { ru: 'Поступление', ky: 'Тапшыруу', en: 'Admission' } },
+  { id: 'study', label: { ru: 'Учёба на направлении', ky: 'Багытта окуу', en: 'Studying on the programme' } },
+  { id: 'partnership', label: { ru: 'Стажировки и партнёрство', ky: 'Стажировкалар жана өнөктөштүк', en: 'Internships and partnership' } },
+  { id: 'other', label: { ru: 'Другое', ky: 'Башка', en: 'Other' } },
+]
+
+const TEXT = {
+  thanks: { ru: 'Спасибо', ky: 'Рахмат', en: 'Thank you' },
+  accepted: {
+    ru: (email) => `Ваш вопрос принят. Приёмная комиссия ответит на ${email} в течение двух рабочих дней.`,
+    ky: (email) => `Сурооңуз кабыл алынды. Кабыл алуу комиссиясы эки иш күнүнүн ичинде ${email} дарегине жооп берет.`,
+    en: (email) => `Your question has been received. The admissions office will reply to ${email} within two working days.`,
+  },
+  askMore: { ru: 'Задать ещё вопрос', ky: 'Дагы суроо берүү', en: 'Ask another question' },
+  name: { ru: 'Имя', ky: 'Аты', en: 'Name' },
+  phone: { ru: 'Телефон', ky: 'Телефон', en: 'Phone' },
+  topic: { ru: 'Тема', ky: 'Тема', en: 'Topic' },
+  chooseTopic: { ru: 'Выберите тему', ky: 'Теманы тандаңыз', en: 'Choose a topic' },
+  question: { ru: 'Вопрос', ky: 'Суроо', en: 'Question' },
+  placeholder: {
+    ru: 'Например: какие документы нужны для поступления?',
+    ky: 'Мисалы: тапшыруу үчүн кандай документтер керек?',
+    en: 'For example: what documents do I need to apply?',
+  },
+  submit: { ru: 'Отправить вопрос', ky: 'Суроону жөнөтүү', en: 'Send question' },
+  consent: {
+    ru: 'Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанным контактам.',
+    ky: 'Баскычты басуу менен, биз сиз менен көрсөтүлгөн байланыштар аркылуу байланышабыз деп макулдугуңузду бересиз.',
+    en: 'By clicking the button, you agree that we may contact you using the details provided.',
+  },
+}
 const STORAGE_KEY = 'se-questions'
 
 const emptyForm = { name: '', email: '', phone: '', topic: '', message: '' }
@@ -18,6 +50,7 @@ function saveQuestion(question) {
 }
 
 export default function ContactForm({ initialTopic = '' }) {
+  const { t, lang } = useLang()
   const [values, setValues] = useState({ ...emptyForm, topic: initialTopic })
   const [errors, setErrors] = useState({})
   const [isSubmitted, setIsSubmitted] = useState(false)
@@ -29,13 +62,13 @@ export default function ContactForm({ initialTopic = '' }) {
     setValues(nextValues)
 
     if (isSubmitted) {
-      setErrors(validateForm(nextValues))
+      setErrors(validateForm(nextValues, lang))
     }
   }
 
   function handleSubmit(event) {
     event.preventDefault()
-    const nextErrors = validateForm(values)
+    const nextErrors = validateForm(values, lang)
     setErrors(nextErrors)
     setIsSubmitted(true)
 
@@ -56,10 +89,10 @@ export default function ContactForm({ initialTopic = '' }) {
     return (
       <div className="form-success" role="status">
         <CheckCircle2 size={40} aria-hidden="true" />
-        <h3>Спасибо, {values.name.trim()}!</h3>
-        <p>Ваш вопрос принят. Приёмная комиссия ответит на {values.email.trim()} в течение двух рабочих дней.</p>
+        <h3>{t(TEXT.thanks)}, {values.name.trim()}!</h3>
+        <p>{(TEXT.accepted[lang] ?? TEXT.accepted.ru)(values.email.trim())}</p>
         <button type="button" className="btn btn--outline" onClick={handleReset}>
-          Задать ещё вопрос
+          {t(TEXT.askMore)}
         </button>
       </div>
     )
@@ -67,7 +100,7 @@ export default function ContactForm({ initialTopic = '' }) {
 
   return (
     <form className="form" onSubmit={handleSubmit} noValidate>
-      <Field label="Имя" name="name" error={errors.name}>
+      <Field label={t(TEXT.name)} name="name" error={errors.name}>
         <input id="name" name="name" type="text" autoComplete="name" value={values.name} onChange={handleChange} placeholder="Айбек" />
       </Field>
 
@@ -75,30 +108,30 @@ export default function ContactForm({ initialTopic = '' }) {
         <Field label="Email" name="email" error={errors.email}>
           <input id="email" name="email" type="email" autoComplete="email" value={values.email} onChange={handleChange} placeholder="name@example.com" />
         </Field>
-        <Field label="Телефон" name="phone" error={errors.phone}>
+        <Field label={t(TEXT.phone)} name="phone" error={errors.phone}>
           <input id="phone" name="phone" type="tel" autoComplete="tel" value={values.phone} onChange={handleChange} placeholder="+996 700 123 456" />
         </Field>
       </div>
 
-      <Field label="Тема" name="topic" error={errors.topic}>
+      <Field label={t(TEXT.topic)} name="topic" error={errors.topic}>
         <select id="topic" name="topic" value={values.topic} onChange={handleChange}>
-          <option value="">Выберите тему</option>
+          <option value="">{t(TEXT.chooseTopic)}</option>
           {TOPICS.map((topic) => (
-            <option key={topic} value={topic}>
-              {topic}
+            <option key={topic.id} value={topic.id}>
+              {t(topic.label)}
             </option>
           ))}
         </select>
       </Field>
 
-      <Field label="Вопрос" name="message" error={errors.message}>
-        <textarea id="message" name="message" rows={5} value={values.message} onChange={handleChange} placeholder="Например: какие документы нужны для поступления?" />
+      <Field label={t(TEXT.question)} name="message" error={errors.message}>
+        <textarea id="message" name="message" rows={5} value={values.message} onChange={handleChange} placeholder={t(TEXT.placeholder)} />
       </Field>
 
       <button type="submit" className="btn btn--primary form__submit">
-        Отправить вопрос
+        {t(TEXT.submit)}
       </button>
-      <p className="form__note">Нажимая кнопку, вы соглашаетесь, что мы свяжемся с вами по указанным контактам.</p>
+      <p className="form__note">{t(TEXT.consent)}</p>
     </form>
   )
 }

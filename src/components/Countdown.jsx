@@ -1,19 +1,32 @@
 import { useEffect, useState } from 'react'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { pluralRu } from '../data/ui.js'
 import './Countdown.css'
 
 const UNITS = [
-  { key: 'days', label: ['день', 'дня', 'дней'] },
-  { key: 'hours', label: ['час', 'часа', 'часов'] },
-  { key: 'minutes', label: ['минута', 'минуты', 'минут'] },
-  { key: 'seconds', label: ['секунда', 'секунды', 'секунд'] },
+  { key: 'days', ru: ['день', 'дня', 'дней'], ky: 'күн', en: ['day', 'days'] },
+  { key: 'hours', ru: ['час', 'часа', 'часов'], ky: 'саат', en: ['hour', 'hours'] },
+  { key: 'minutes', ru: ['минута', 'минуты', 'минут'], ky: 'мүнөт', en: ['minute', 'minutes'] },
+  { key: 'seconds', ru: ['секунда', 'секунды', 'секунд'], ky: 'секунд', en: ['second', 'seconds'] },
 ]
 
-function plural(n, [one, few, many]) {
-  const mod10 = n % 10
-  const mod100 = n % 100
-  if (mod10 === 1 && mod100 !== 11) return one
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few
-  return many
+// В кыргызском после числа слово не меняется, в английском — две формы
+function unitLabel(n, unit, lang) {
+  if (lang === 'ky') return unit.ky
+  if (lang === 'en') return n === 1 ? unit.en[0] : unit.en[1]
+  return pluralRu(n, unit.ru)
+}
+
+const TITLE = {
+  ru: (year) => `До конца приёма заявок — 15 июля ${year}`,
+  ky: (year) => `Арыз кабыл алуу бүткөнгө чейин — ${year}-ж., 15-июль`,
+  en: (year) => `Applications close on 15 July ${year}`,
+}
+
+const LEFT = {
+  ru: (text) => `До конца приёма заявок ${text}`,
+  ky: (text) => `Арыз кабыл алуу бүткөнгө чейин ${text} калды`,
+  en: (text) => `${text} left until applications close`,
 }
 
 // Ближайшее 15 июля 23:59:59 по Бишкеку (UTC+6)
@@ -35,6 +48,7 @@ function split(ms) {
 }
 
 export default function Countdown({ date }) {
+  const { lang } = useLang()
   const [now, setNow] = useState(() => Date.now())
 
   useEffect(() => {
@@ -47,13 +61,13 @@ export default function Countdown({ date }) {
   const deadlineYear = new Date(deadline).getUTCFullYear()
 
   return (
-    <div className="countdown" role="timer" aria-label={`До конца приёма заявок ${left.days} ${plural(left.days, UNITS[0].label)}`}>
-      <p className="countdown__title">До конца приёма заявок — 15 июля {deadlineYear}</p>
+    <div className="countdown" role="timer" aria-label={(LEFT[lang] ?? LEFT.ru)(`${left.days} ${unitLabel(left.days, UNITS[0], lang)}`)}>
+      <p className="countdown__title">{(TITLE[lang] ?? TITLE.ru)(deadlineYear)}</p>
       <div className="countdown__grid" aria-hidden="true">
         {UNITS.map((unit) => (
           <div key={unit.key} className="countdown__cell">
             <span className="countdown__value">{String(left[unit.key]).padStart(2, '0')}</span>
-            <span className="countdown__label">{plural(left[unit.key], unit.label)}</span>
+            <span className="countdown__label">{unitLabel(left[unit.key], unit, lang)}</span>
           </div>
         ))}
       </div>

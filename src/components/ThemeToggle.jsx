@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { ui } from '../data/ui.js'
 import './ThemeToggle.css'
 
 function getTheme() {
@@ -7,6 +9,7 @@ function getTheme() {
 }
 
 export default function ThemeToggle() {
+  const { t } = useLang()
   const [theme, setTheme] = useState(getTheme)
   const isDark = theme === 'dark'
 
@@ -27,8 +30,8 @@ export default function ThemeToggle() {
       type="button"
       className="theme-toggle"
       onClick={toggle}
-      aria-label={isDark ? 'Включить светлую тему' : 'Включить тёмную тему'}
-      title={isDark ? 'Светлая тема' : 'Тёмная тема'}
+      aria-label={t(isDark ? ui.enableLight : ui.enableDark)}
+      title={t(isDark ? ui.themeLight : ui.themeDark)}
     >
       {isDark ? <Sun size={20} /> : <Moon size={20} />}
     </button>

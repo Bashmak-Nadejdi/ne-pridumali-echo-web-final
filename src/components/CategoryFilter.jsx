@@ -1,19 +1,23 @@
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { ui } from '../data/ui.js'
 import './CategoryFilter.css'
 
-export default function CategoryFilter({ categories, active, onChange, allLabel = 'Все' }) {
-  const options = [allLabel, ...categories]
+// categories — объект { id: { ru, ky, en } }; 'all' — показать всё
+export default function CategoryFilter({ categories, active, onChange }) {
+  const { t } = useLang()
+  const options = [['all', ui.all], ...Object.entries(categories)]
 
   return (
-    <div className="filter" role="group" aria-label="Фильтр по категории">
-      {options.map((category) => (
+    <div className="filter" role="group" aria-label={t(ui.filter)}>
+      {options.map(([id, label]) => (
         <button
-          key={category}
+          key={id}
           type="button"
-          className={category === active ? 'filter__btn filter__btn--active' : 'filter__btn'}
-          aria-pressed={category === active}
-          onClick={() => onChange(category)}
+          className={id === active ? 'filter__btn filter__btn--active' : 'filter__btn'}
+          aria-pressed={id === active}
+          onClick={() => onChange(id)}
         >
-          {category}
+          {t(label)}
         </button>
       ))}
     </div>

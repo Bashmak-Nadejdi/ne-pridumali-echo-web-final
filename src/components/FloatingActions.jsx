@@ -2,12 +2,15 @@ import { useEffect, useState } from 'react'
 import { ArrowUp, MessageCircle, X } from 'lucide-react'
 import SocialIcon from './SocialIcon.jsx'
 import { socials } from '../data/site.js'
+import { useLang } from '../i18n/LanguageContext.jsx'
+import { ui } from '../data/ui.js'
 import './FloatingActions.css'
 
 const messengers = socials.filter((social) => social.id === 'whatsapp' || social.id === 'telegram')
 
 // Полоска прогресса прокрутки, кнопка «наверх» и быстрые ссылки на WhatsApp/Telegram
 export default function FloatingActions() {
+  const { t } = useLang()
   const [progress, setProgress] = useState(0)
   const [isOpen, setIsOpen] = useState(false)
 
@@ -36,7 +39,7 @@ export default function FloatingActions() {
           type="button"
           className={showTop ? 'floating__top floating__top--visible' : 'floating__top'}
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-          aria-label="Наверх"
+          aria-label={t(ui.toTop)}
           tabIndex={showTop ? 0 : -1}
         >
           <ArrowUp size={20} />
@@ -61,7 +64,7 @@ export default function FloatingActions() {
             className="floating__main"
             onClick={() => setIsOpen(!isOpen)}
             aria-expanded={isOpen}
-            aria-label={isOpen ? 'Скрыть мессенджеры' : 'Написать в WhatsApp или Telegram'}
+            aria-label={t(isOpen ? ui.hideMessengers : ui.showMessengers)}
           >
             {isOpen ? <X size={24} /> : <MessageCircle size={24} />}
           </button>

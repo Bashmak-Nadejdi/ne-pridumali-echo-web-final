@@ -1,28 +1,32 @@
+import { siInstagram, siWhatsapp, siTelegram } from 'simple-icons'
+
 export const college = {
   name: 'E|C Engineering College',
-  program: 'Программная инженерия',
+  program: { ru: 'Программная инженерия', ky: 'Программалык инженерия', en: 'Software Engineering' },
   programEn: 'Software Engineering',
-  admissionDeadline: 'до 15 июля',
+  admissionDeadline: { ru: 'до 15 июля', ky: '15-июлга чейин', en: 'until 15 July' },
 }
 
 export const navLinks = [
-  { path: '/about', label: 'О направлении' },
-  { path: '/curriculum', label: 'Учебный план' },
-  { path: '/technologies', label: 'Технологии' },
-  { path: '/teachers', label: 'Преподаватели' },
-  { path: '/career', label: 'Карьера' },
-  { path: '/projects', label: 'Проекты' },
-  { path: '/news', label: 'Новости' },
-  { path: '/contacts', label: 'Контакты' },
+  { path: '/about', label: { ru: 'О направлении', ky: 'Багыт жөнүндө', en: 'About' } },
+  { path: '/curriculum', label: { ru: 'Учебный план', ky: 'Окуу планы', en: 'Curriculum' } },
+  { path: '/technologies', label: { ru: 'Технологии', ky: 'Технологиялар', en: 'Technologies' } },
+  { path: '/teachers', label: { ru: 'Преподаватели', ky: 'Мугалимдер', en: 'Teachers' } },
+  { path: '/career', label: { ru: 'Карьера', ky: 'Карьера', en: 'Career' } },
+  { path: '/projects', label: { ru: 'Проекты', ky: 'Долбоорлор', en: 'Projects' } },
+  { path: '/news', label: { ru: 'Новости', ky: 'Жаңылыктар', en: 'News' } },
+  { path: '/contacts', label: { ru: 'Контакты', ky: 'Байланыш', en: 'Contacts' } },
 ]
 
-import { siInstagram, siWhatsapp, siTelegram } from 'simple-icons'
-
 export const contacts = {
-  address: 'г. Бишкек, ул. Сухэ-Батора, 23 (Саякбая Каралаева, 7а/1)',
+  address: {
+    ru: 'г. Бишкек, ул. Сухэ-Батора, 23 (Саякбая Каралаева, 7а/1)',
+    ky: 'Бишкек ш., Сүхэ-Батор көч., 23 (Саякбай Каралаев, 7а/1)',
+    en: '23 Sukhe-Bator St. (7a/1 Sayakbay Karalaev St.), Bishkek',
+  },
   phone: '+996 226 14 22 22',
   phoneHref: 'tel:+996226142222',
-  hours: 'Пн–Пт, 9:00–17:00',
+  hours: { ru: 'Пн–Пт, 9:00–17:00', ky: 'Дш–Жм, 9:00–17:00', en: 'Mon–Fri, 9:00–17:00' },
   mapSrc: 'https://www.google.com/maps?q=Сухэ-Батора+23,+Бишкек&output=embed',
   mapLink: 'https://www.google.com/maps/search/?api=1&query=Сухэ-Батора+23+Бишкек',
 }
