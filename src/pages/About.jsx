@@ -80,7 +80,7 @@ export default function About() {
           </div>
           <div className="grid grid--4">
             {studyAreas.map((area) => (
-              <Card key={area.id} icon={area.icon} title={t(area.title)} text={t(area.text)} />
+              <Card key={area.id} index={area.id - 1} icon={area.icon} title={t(area.title)} text={t(area.text)} />
             ))}
           </div>
         </div>

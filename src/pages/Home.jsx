@@ -1,17 +1,38 @@
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import Terminal from '../components/Terminal.jsx'
 import Card from '../components/Card.jsx'
 import Roadmap from '../components/Roadmap.jsx'
+import Orbs from '../components/Orbs.jsx'
+import Marquee from '../components/Marquee.jsx'
+import CountUp from '../components/CountUp.jsx'
+import useParallax from '../hooks/useParallax.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { heroFacts, reasons, gallery } from '../data/home.js'
 import { curriculum } from '../data/curriculum.js'
 import { technologies } from '../data/technologies.js'
 import { getTerminalLines } from '../data/terminal.js'
 import { college } from '../data/site.js'
-import { ui } from '../data/ui.js'
+import { teachers } from '../data/teachers.js'
+import { partners } from '../data/career.js'
+import { ui, pluralRu } from '../data/ui.js'
 import './Home.css'
+
+// Цифры берутся из данных сайта, подписи — с правильным окончанием
+const STATS = [
+  { id: 'years', value: 3, ru: ['год обучения', 'года обучения', 'лет обучения'], ky: 'жыл окуу', en: 'years of study' },
+  { id: 'teachers', value: teachers.length, ru: ['преподаватель', 'преподавателя', 'преподавателей'], ky: 'мугалим', en: 'teachers' },
+  { id: 'tech', value: technologies.length, ru: ['технология', 'технологии', 'технологий'], ky: 'технология', en: 'technologies' },
+  { id: 'partners', value: partners.length, ru: ['компания-партнёр', 'компании-партнёра', 'компаний-партнёров'], ky: 'өнөктөш компания', en: 'partner companies' },
+]
+
+function statLabel(stat, lang) {
+  if (lang === 'ru') return pluralRu(stat.value, stat.ru)
+  return stat[lang]
+}
+
+const BADGE_TEXT = 'SOFTWARE ENGINEERING • E|C COLLEGE • BISHKEK • '
 
 const TEXT = {
   badge: { ru: 'Направление колледжа', ky: 'Колледждин багыты', en: 'College programme' },
@@ -54,13 +75,16 @@ const TEXT = {
 export default function Home() {
   const { t, lang } = useLang()
   const terminalLines = useMemo(() => getTerminalLines(lang), [lang])
+  const heroRef = useRef(null)
+  useParallax(heroRef)
 
   return (
     <>
-      <section className="hero">
+      <section className="hero" ref={heroRef}>
         <span className="hero__watermark" aria-hidden="true">
           SOFTWARE
         </span>
+        <Orbs />
         <div className="container hero__inner">
           <div className="hero__content">
             <span className="hero__badge">
@@ -79,7 +103,21 @@ export default function Home() {
           </div>
 
           <div className="hero__visual">
-            <img className="hero__photo" src="/photos/students-group.webp" alt={t(TEXT.heroAlt)} />
+            <div className="hero__frame">
+              <img className="hero__photo" src="/photos/students-group.webp" alt={t(TEXT.heroAlt)} />
+            </div>
+            <svg className="hero__badge-ring" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <path id="hero-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+              </defs>
+              <circle cx="100" cy="100" r="96" />
+              <text>
+                <textPath href="#hero-ring">{BADGE_TEXT + BADGE_TEXT}</textPath>
+              </text>
+              <text x="100" y="114" textAnchor="middle" className="hero__badge-mark">
+                E|C
+              </text>
+            </svg>
             {heroFacts.map((fact, index) => (
               <div key={fact.id} className={`hero__chip hero__chip--${index + 1} glass`}>
                 <span className="hero__chip-value">{t(fact.value)}</span>
@@ -90,15 +128,30 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <Marquee items={technologies} />
+
+      <section className="stats">
+        <div className="container stats__grid">
+          {STATS.map((stat) => (
+            <div key={stat.id} className="stats__item">
+              <span className="stats__value">
+                <CountUp value={stat.value} />
+              </span>
+              <span className="stats__label">{statLabel(stat, lang)}</span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section className="section section--tight">
         <div className="container">
           <div className="section__head">
             <h2>{t(TEXT.whyTitle)}</h2>
             <p>{t(TEXT.whyText)}</p>
           </div>
           <div className="grid grid--4">
-            {reasons.map((reason) => (
-              <Card key={reason.id} icon={reason.icon} title={t(reason.title)} text={t(reason.text)} />
+            {reasons.map((reason, index) => (
+              <Card key={reason.id} index={index} icon={reason.icon} title={t(reason.title)} text={t(reason.text)} />
             ))}
           </div>
         </div>

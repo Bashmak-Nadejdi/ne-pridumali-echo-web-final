@@ -53,7 +53,7 @@ export default function Career() {
           </div>
           <div className="grid grid--3">
             {professions.map((profession) => (
-              <Card key={profession.id} icon={profession.icon} title={t(profession.title)} text={t(profession.text)} />
+              <Card key={profession.id} index={profession.id - 1} icon={profession.icon} title={t(profession.title)} text={t(profession.text)} />
             ))}
           </div>
         </div>

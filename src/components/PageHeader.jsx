@@ -1,13 +1,19 @@
+import { useRef } from 'react'
 import { Link } from 'react-router-dom'
+import Orbs from './Orbs.jsx'
+import useParallax from '../hooks/useParallax.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { ui } from '../data/ui.js'
 import './PageHeader.css'
 
 export default function PageHeader({ title, subtitle, crumbs = [] }) {
   const { t } = useLang()
+  const ref = useRef(null)
+  useParallax(ref)
 
   return (
-    <div className="page-header">
+    <div className="page-header" ref={ref}>
+      <Orbs variant="header" />
       <div className="container">
         <nav className="page-header__crumbs" aria-label={t(ui.breadcrumbs)}>
           <Link to="/">{t(ui.home)}</Link>

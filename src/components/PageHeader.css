@@ -1,52 +1,13 @@
 .page-header {
   position: relative;
   overflow: hidden;
-  padding: 48px 0 56px;
+  padding: 56px 0 72px;
   background: var(--gradient-sky);
+  border-radius: 0 0 clamp(28px, 5vw, 64px) clamp(28px, 5vw, 64px);
 }
 
 .page-header > .container {
   position: relative;
-}
-
-/* Декоративные шары в духе главной */
-.page-header::before,
-.page-header::after {
-  content: '';
-  position: absolute;
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.page-header::before {
-  top: -120px;
-  right: -60px;
-  width: 340px;
-  height: 340px;
-  background: radial-gradient(circle at 30% 30%, #fff 0%, var(--color-sky) 35%, var(--color-accent) 100%);
-  opacity: calc(0.55 * var(--orb-opacity));
-}
-
-.page-header::after {
-  bottom: -70px;
-  right: 280px;
-  width: 140px;
-  height: 140px;
-  background: radial-gradient(circle at 30% 30%, #fff 0%, var(--color-sky) 60%, var(--color-accent) 100%);
-  opacity: calc(0.4 * var(--orb-opacity));
-}
-
-@media (max-width: 640px) {
-  .page-header::before {
-    width: 200px;
-    height: 200px;
-    top: -80px;
-    right: -80px;
-  }
-
-  .page-header::after {
-    display: none;
-  }
 }
 
 .page-header__crumbs {
@@ -63,12 +24,16 @@
 }
 
 .page-header h1 {
-  margin-bottom: 12px;
+  max-width: 900px;
+  margin-bottom: 16px;
+  font-size: clamp(2.4rem, 6.5vw, 4.6rem);
+  line-height: 1.02;
+  color: var(--color-heading);
 }
 
 .page-header__subtitle {
   max-width: 720px;
   margin: 0;
-  font-size: 1.075rem;
+  font-size: 1.15rem;
   color: var(--color-muted);
 }
