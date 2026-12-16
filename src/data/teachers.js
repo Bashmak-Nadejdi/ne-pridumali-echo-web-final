@@ -5,7 +5,7 @@ export const teachers = [
     role: 'Генеральный директор, Инженерный колледж E|C',
     subject: 'Программирование на Java (Programming Java)',
     bio: '',
-    photo: '/teachers/shaydullaev-nurlan.jpg',
+    photo: '/teachers/shaydullaev-nurlan.webp',
     leadership: true,
   },
   {
@@ -14,7 +14,7 @@ export const teachers = [
     role: 'Заместитель директора',
     subject: 'Архитектура компьютеров (Computer and Computing Systems Architecture)',
     bio: '',
-    photo: '/teachers/doolos-aibek.jpg',
+    photo: '/teachers/doolos-aibek.webp',
     leadership: true,
   },
   {
@@ -23,7 +23,7 @@ export const teachers = [
     role: 'Завуч',
     subject: 'Академический эдвайзер Enactus EC',
     bio: '',
-    photo: '/teachers/alykulova-zhibek.jpg',
+    photo: '/teachers/alykulova-zhibek.webp',
     leadership: true,
   },
   {
@@ -32,7 +32,7 @@ export const teachers = [
     role: 'Преподаватель',
     subject: 'Английский язык',
     bio: '',
-    photo: '/teachers/uysal-zumrad.jpg',
+    photo: '/teachers/uysal-zumrad.webp',
   },
   {
     id: 103,
@@ -40,7 +40,7 @@ export const teachers = [
     role: 'Преподаватель',
     subject: 'Английский язык',
     bio: '',
-    photo: '/teachers/biigeldieva-zhyldyz.jpg',
+    photo: '/teachers/biigeldieva-zhyldyz.webp',
   },
   {
     id: 104,
@@ -48,7 +48,7 @@ export const teachers = [
     role: 'Психолог',
     subject: 'Преподаватель психологии',
     bio: '',
-    photo: '/teachers/bekbolotova-munara.jpg',
+    photo: '/teachers/bekbolotova-munara.webp',
   },
   {
     id: 105,
@@ -56,7 +56,7 @@ export const teachers = [
     role: 'Преподаватель',
     subject: 'Математика',
     bio: '',
-    photo: '/teachers/beksultanova-nurzhan.jpg',
+    photo: '/teachers/beksultanova-nurzhan.webp',
   },
   {
     id: 106,
@@ -64,7 +64,7 @@ export const teachers = [
     role: 'Преподаватель',
     subject: 'Физическая культура',
     bio: '',
-    photo: '/teachers/abdyldaev-baktiyar.jpg',
+    photo: '/teachers/abdyldaev-baktiyar.webp',
   },
   {
     id: 2,
@@ -72,7 +72,7 @@ export const teachers = [
     role: 'Преподаватель',
     subject: 'Разработка мобильных приложений (Mobile App Development)',
     bio: 'Со студентами создаёт мобильные приложения от макета до работающей версии.',
-    photo: '/teachers/salikhar-ramil.jpg',
+    photo: '/teachers/salikhar-ramil.webp',
   },
   {
     id: 107,
@@ -80,6 +80,6 @@ export const teachers = [
     role: 'Преподаватель',
     subject: 'Web Programming, AI tools',
     bio: '',
-    photo: '/teachers/ulanov-eldar.jpg',
+    photo: '/teachers/ulanov-eldar.webp',
   },
 ]

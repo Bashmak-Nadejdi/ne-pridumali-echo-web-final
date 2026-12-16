@@ -1,0 +1,129 @@
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-sky), var(--color-accent));
+  transform-origin: 0 50%;
+  pointer-events: none;
+}
+
+.floating {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.floating__top,
+.floating__main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.15s;
+}
+
+.floating__top {
+  width: 44px;
+  height: 44px;
+  margin-right: 8px;
+  border: 1px solid var(--glass-border);
+  background: var(--glass-bg);
+  color: var(--color-heading);
+  box-shadow: var(--shadow-soft);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(10px);
+  pointer-events: none;
+}
+
+.floating__top--visible {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.floating__top:hover {
+  transform: translateY(-2px);
+}
+
+.floating__chat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.floating__main {
+  width: 60px;
+  height: 60px;
+  background: var(--color-btn);
+  color: #fff;
+  box-shadow: 0 12px 28px rgba(58, 99, 160, 0.4);
+}
+
+.floating__main:hover {
+  background: var(--color-btn-dark);
+  transform: scale(1.05);
+}
+
+.floating__messenger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.18);
+  opacity: 0;
+  transform: translateY(12px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.floating__messenger:hover {
+  text-decoration: none;
+  filter: brightness(1.05);
+}
+
+/* Тёмные оттенки фирменных цветов, чтобы белый текст читался */
+.floating__messenger--whatsapp {
+  background: #128c4a;
+}
+
+.floating__messenger--telegram {
+  background: #1f7fbf;
+}
+
+.floating__chat--open .floating__messenger {
+  opacity: 1;
+  transform: none;
+  pointer-events: auto;
+}
+
+.floating__chat--open .floating__messenger:nth-child(2) {
+  transition-delay: 0.05s;
+}
+
+@media (max-width: 640px) {
+  .floating {
+    right: 14px;
+    bottom: 14px;
+  }
+
+  .floating__main {
+    width: 54px;
+    height: 54px;
+  }
+}

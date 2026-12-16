@@ -2,7 +2,7 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(246, 249, 253, 0.85);
+  background: var(--header-bg);
   border-bottom: 1px solid var(--color-border);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -53,14 +53,14 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 24px;
+  gap: 14px;
   min-height: var(--header-height);
 }
 
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 12px;
 }
 
 .header__list {
@@ -71,7 +71,7 @@
 
 .header__link {
   display: block;
-  padding: 8px 8px;
+  padding: 8px 6px;
   border-radius: var(--radius);
   color: var(--color-text);
   font-size: 0.9rem;
@@ -97,7 +97,7 @@
   height: 44px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--color-surface);
   cursor: pointer;
 }
 
@@ -116,7 +116,7 @@
     align-items: stretch;
     gap: 16px;
     padding: 16px 20px 24px;
-    background: #fff;
+    background: var(--color-surface);
     border-bottom: 1px solid var(--color-border);
     box-shadow: 0 12px 24px rgba(20, 26, 35, 0.08);
     max-height: calc(100vh - 110px);
@@ -155,5 +155,11 @@
 
   .header__top-contacts {
     display: none;
+  }
+}
+
+@media (max-width: 1279px) {
+  .header__main .theme-toggle {
+    margin-left: auto;
   }
 }

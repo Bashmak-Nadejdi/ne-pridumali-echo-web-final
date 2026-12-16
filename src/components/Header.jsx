@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { Menu, X, Phone, CalendarDays, ClipboardCheck } from 'lucide-react'
 import Logo from './Logo.jsx'
+import ThemeToggle from './ThemeToggle.jsx'
 import SocialIcon from './SocialIcon.jsx'
 import { navLinks, contacts, college, socials } from '../data/site.js'
 import './Header.css'
@@ -74,10 +75,12 @@ export default function Header() {
               </li>
             ))}
           </ul>
-          <Link to="/contacts" state={{ topic: 'Поступление' }} className="btn btn--primary header__cta" onClick={closeMenu}>
+          <Link to="/admission" className="btn btn--primary header__cta" onClick={closeMenu}>
             Поступить
           </Link>
         </nav>
+
+        <ThemeToggle />
 
         <button
           type="button"

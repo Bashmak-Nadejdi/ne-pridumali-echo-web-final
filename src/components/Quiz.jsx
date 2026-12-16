@@ -90,7 +90,7 @@ export default function Quiz({ questions, results }) {
         </div>
 
         <div className="quiz__actions">
-          <Link to="/contacts" state={{ topic: 'Поступление' }} className="btn btn--primary">
+          <Link to="/admission" className="btn btn--primary">
             Поступить
           </Link>
           <Link to="/curriculum" className="btn btn--outline">

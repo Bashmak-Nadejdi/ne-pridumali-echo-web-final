@@ -27,7 +27,7 @@ export default function Home() {
               даёт общеобразовательную базу и компьютерную грамотность.
             </p>
             <div className="hero__actions">
-              <Link to="/contacts" state={{ topic: 'Поступление' }} className="btn btn--primary">
+              <Link to="/admission" className="btn btn--primary">
                 Поступить <ArrowRight size={16} aria-hidden="true" />
               </Link>
               <Link to="/curriculum" className="btn btn--glass">
@@ -39,7 +39,7 @@ export default function Home() {
           <div className="hero__visual">
             <img
               className="hero__photo"
-              src="/photos/students-group.jpg"
+              src="/photos/students-group.webp"
               alt="Студенты направления в коридоре колледжа с ноутбуком и учебниками"
             />
             {heroFacts.map((fact, index) => (

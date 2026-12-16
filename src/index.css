@@ -14,6 +14,13 @@
   --color-primary: #3a63a0;
   --color-primary-dark: #2a4c80;
   --color-primary-soft: #e3ebf7;
+  --color-surface: #ffffff;
+  --color-heading: #1c3458;
+  --color-btn: #3a63a0;
+  --color-btn-dark: #2a4c80;
+  --header-bg: rgba(246, 249, 253, 0.85);
+  --watermark: rgba(255, 255, 255, 0.95);
+  --orb-opacity: 1;
   --color-code-bg: #0f1a2c;
   --color-success: #1a7f4b;
   --color-error: #c62828;
@@ -31,6 +38,31 @@
   --radius-lg: 22px;
   --container: 1240px;
   --header-height: 72px;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --color-sky: #2a4266;
+  --color-sky-light: #1a2b44;
+  --color-bg: #0d1726;
+  --color-bg-alt: #111e31;
+  --color-surface: #15243a;
+  --color-text: #e2e9f4;
+  --color-muted: #9cadc6;
+  --color-border: #24374f;
+  --color-primary: #8db0e3;
+  --color-primary-dark: #b3cbef;
+  --color-primary-soft: #1b2d48;
+  --color-heading: #eef3fb;
+  --color-btn: #3f6bab;
+  --color-btn-dark: #4f7cbd;
+  --header-bg: rgba(13, 23, 38, 0.85);
+  --watermark: rgba(255, 255, 255, 0.07);
+  --orb-opacity: 0.35;
+  --gradient-sky: linear-gradient(160deg, #1b3051 0%, #12223a 50%, #0d1726 100%);
+  --glass-bg: rgba(21, 36, 58, 0.62);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --shadow-soft: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 
 *,
@@ -196,7 +228,7 @@ textarea {
 }
 
 .btn--primary {
-  background: var(--color-primary);
+  background: var(--color-btn);
   color: #fff;
 }
 
@@ -205,19 +237,19 @@ textarea {
 }
 
 .btn--primary:hover {
-  background: var(--color-primary-dark);
+  background: var(--color-btn-dark);
   box-shadow: 0 12px 26px rgba(58, 99, 160, 0.35);
 }
 
 .btn--glass {
   background: var(--glass-bg);
   border-color: var(--glass-border);
-  color: var(--color-navy);
+  color: var(--color-heading);
   backdrop-filter: blur(12px);
 }
 
 .btn--glass:hover {
-  background: #fff;
+  background: var(--color-surface);
 }
 
 .glass {
@@ -340,7 +372,7 @@ textarea {
 
 ::selection {
   background: var(--color-sky);
-  color: var(--color-navy);
+  color: var(--color-heading);
 }
 
 @media (prefers-reduced-motion: reduce) {

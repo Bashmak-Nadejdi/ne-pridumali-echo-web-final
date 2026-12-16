@@ -10,6 +10,7 @@ import Projects from './pages/Projects.jsx'
 import News from './pages/News.jsx'
 import NewsDetail from './pages/NewsDetail.jsx'
 import Contacts from './pages/Contacts.jsx'
+import Admission from './pages/Admission.jsx'
 import QuizPage from './pages/QuizPage.jsx'
 import NotFound from './pages/NotFound.jsx'
 
@@ -27,6 +28,7 @@ export default function App() {
         <Route path="/news" element={<News />} />
         <Route path="/news/:id" element={<NewsDetail />} />
         <Route path="/contacts" element={<Contacts />} />
+        <Route path="/admission" element={<Admission />} />
         <Route path="/quiz" element={<QuizPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>

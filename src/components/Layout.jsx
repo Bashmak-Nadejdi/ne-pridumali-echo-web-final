@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
+import FloatingActions from './FloatingActions.jsx'
 import useReveal from '../hooks/useReveal.js'
 
 export default function Layout() {
@@ -20,6 +21,7 @@ export default function Layout() {
         <Outlet />
       </main>
       <Footer />
+      <FloatingActions />
     </div>
   )
 }

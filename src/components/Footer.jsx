@@ -33,6 +33,7 @@ export default function Footer() {
         <div>
           <p className="footer__title">Абитуриенту</p>
           <ul className="footer__links">
+            <li><Link to="/admission">Как поступить</Link></li>
             <li><Link to="/contacts" state={{ topic: 'Поступление' }}>Подать заявку</Link></li>
             <li><Link to="/quiz">Тест «Подходит ли тебе программирование?»</Link></li>
             <li><Link to="/curriculum">Что изучают по курсам</Link></li>

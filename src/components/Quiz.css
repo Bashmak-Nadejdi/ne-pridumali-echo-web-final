@@ -1,7 +1,7 @@
 .quiz {
   max-width: 760px;
   padding: 36px;
-  background: #fff;
+  background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
 }
@@ -23,7 +23,7 @@
 
 .quiz__bar-fill {
   height: 100%;
-  background: var(--color-primary);
+  background: var(--color-btn);
   transition: width 0.25s;
 }
 
@@ -45,7 +45,7 @@
   padding: 14px 18px;
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
-  background: #fff;
+  background: var(--color-surface);
   text-align: left;
   cursor: pointer;
   transition: border-color 0.15s, background-color 0.15s;
@@ -70,8 +70,8 @@
 
 .quiz__option--selected .quiz__radio {
   border-color: var(--color-primary);
-  box-shadow: inset 0 0 0 3px #fff;
-  background: var(--color-primary);
+  box-shadow: inset 0 0 0 3px var(--color-surface);
+  background: var(--color-btn);
 }
 
 .quiz__nav {
@@ -103,7 +103,7 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: #fff;
+  background: var(--color-surface);
   font-size: 1.75rem;
   font-weight: 700;
   color: var(--color-primary);
