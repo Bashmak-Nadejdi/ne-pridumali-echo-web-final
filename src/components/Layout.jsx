@@ -3,6 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Header from './Header.jsx'
 import Footer from './Footer.jsx'
 import FloatingActions from './FloatingActions.jsx'
+import HackerMode from './HackerMode.jsx'
 import useReveal from '../hooks/useReveal.js'
 
 export default function Layout() {
@@ -22,6 +23,7 @@ export default function Layout() {
       </main>
       <Footer />
       <FloatingActions />
+      <HackerMode />
     </div>
   )
 }

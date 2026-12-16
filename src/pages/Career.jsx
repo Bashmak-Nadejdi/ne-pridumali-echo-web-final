@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
 import PageHeader from '../components/PageHeader.jsx'
 import Card from '../components/Card.jsx'
 import { useLang } from '../i18n/LanguageContext.jsx'
@@ -27,10 +28,11 @@ const TEXT = {
   },
   partnersTitle: { ru: 'Компании-партнёры', ky: 'Өнөктөш компаниялар', en: 'Partner companies' },
   partnersText: {
-    ru: 'Партнёры колледжа, в которых студенты проходят практику и стажировки.',
-    ky: 'Студенттер практикадан жана стажировкадан өткөн колледждин өнөктөштөрү.',
-    en: 'College partners where students do internships and work placements.',
+    ru: 'Партнёры колледжа, в которых студенты проходят практику и стажировки. Нажмите на логотип, чтобы открыть сайт компании.',
+    ky: 'Студенттер практикадан жана стажировкадан өткөн колледждин өнөктөштөрү. Компаниянын сайтын ачуу үчүн логотипти басыңыз.',
+    en: 'College partners where students do internships and work placements. Click a logo to visit the company’s website.',
   },
+  visit: { ru: 'Открыть сайт', ky: 'Сайтты ачуу', en: 'Visit website' },
   ctaText: {
     ru: 'Хотите узнать, подходит ли вам эта профессия?',
     ky: 'Бул кесип сизге ылайыктуубу, билгиңиз келеби?',
@@ -84,11 +86,42 @@ export default function Career() {
             <p>{t(TEXT.partnersText)}</p>
           </div>
           <ul className="partners">
-            {partners.map((partner) => (
-              <li key={partner.id} className="partners__item">
-                {t(partner.name)}
-              </li>
-            ))}
+            {partners.map((partner) => {
+              const name = t(partner.name)
+              const content = (
+                <>
+                  <span className="partners__logo" style={partner.tile ? { background: partner.tile } : undefined}>
+                    {partner.logo ? (
+                      <img src={partner.logo} alt="" loading="lazy" />
+                    ) : (
+                      <span className="partners__initials">{name}</span>
+                    )}
+                  </span>
+                  <span className="partners__name">
+                    {name}
+                    {partner.url && <ArrowUpRight size={15} aria-hidden="true" />}
+                  </span>
+                </>
+              )
+
+              return (
+                <li key={partner.id}>
+                  {partner.url ? (
+                    <a
+                      className="partners__item partners__item--link"
+                      href={partner.url}
+                      target="_blank"
+                      rel="noreferrer"
+                      title={`${t(TEXT.visit)}: ${name}`}
+                    >
+                      {content}
+                    </a>
+                  ) : (
+                    <div className="partners__item">{content}</div>
+                  )}
+                </li>
+              )
+            })}
           </ul>
           <div className="career-cta">
             <p>{t(TEXT.ctaText)}</p>

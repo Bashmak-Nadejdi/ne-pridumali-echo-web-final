@@ -106,17 +106,25 @@ export const careerSteps = [
   },
 ]
 
-// TODO: заменить на реальные данные — уточнить партнёров направления и добавить логотипы
+// logo — файл в public/partners, url — сайт компании (без url карточка не кликается)
+// tile — цвет плашки под логотипом (для белых логотипов и логотипов со своим фоном)
+// TODO: добавить логотипы APRD и «Кыргыз Шоколад», ссылки KRJC, CAYU, УТРК, APRD
 export const partners = [
-  { id: 1, name: 'EPAM' },
-  { id: 2, name: { ru: 'Парк высоких технологий', ky: 'Жогорку технологиялар паркы', en: 'High Technology Park' } },
-  { id: 3, name: 'Beeline' },
-  { id: 4, name: 'Bakai Bank' },
-  { id: 5, name: 'Demir Bank' },
-  { id: 6, name: 'Strategeast' },
-  { id: 7, name: 'KRJC' },
+  { id: 1, name: 'EPAM', logo: '/partners/epam.webp', url: 'https://www.epam.com' },
+  {
+    id: 2,
+    name: { ru: 'Парк высоких технологий', ky: 'Жогорку технологиялар паркы', en: 'High Technology Park' },
+    logo: '/partners/htp.webp',
+    tile: '#000088',
+    url: 'https://ht.kg',
+  },
+  { id: 3, name: 'Beeline', logo: '/partners/beeline.webp', url: 'https://beeline.kg' },
+  { id: 4, name: 'Bakai Bank', logo: '/partners/bakai.webp', url: 'https://bakai.kg' },
+  { id: 5, name: 'Demir Bank', logo: '/partners/demir.webp', url: 'https://demirbank.kg' },
+  { id: 6, name: 'Strategeast', logo: '/partners/strategeast.webp', url: 'https://strategeast.org' },
+  { id: 7, name: 'KRJC', logo: '/partners/krjc.webp', tile: '#1c3458' },
   { id: 8, name: 'APRD' },
-  { id: 9, name: 'CAYU' },
+  { id: 9, name: 'CAYU', logo: '/partners/cayu.webp' },
   { id: 10, name: { ru: 'Кыргыз Шоколад', ky: 'Кыргыз Шоколад', en: 'Kyrgyz Chocolate' } },
-  { id: 11, name: { ru: 'УТРК', ky: 'КТРК', en: 'KTRK' } },
+  { id: 11, name: 'УТРК', logo: '/partners/utrk.webp' },
 ]
