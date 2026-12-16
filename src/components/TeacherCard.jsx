@@ -18,8 +18,8 @@ export default function TeacherCard({ name, role, subject, bio, photo }) {
       <div className="teacher-card__body">
         <p className="teacher-card__role">{role}</p>
         <h3 className="teacher-card__name">{name}</h3>
-        <p className="teacher-card__subject">{subject}</p>
-        <p className="teacher-card__bio">{bio}</p>
+        {subject && <p className="teacher-card__subject">{subject}</p>}
+        {bio && <p className="teacher-card__bio">{bio}</p>}
       </div>
     </article>
   )
