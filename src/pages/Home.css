@@ -247,18 +247,38 @@
   }
 }
 
+@media (max-width: 640px) {
+  .hero__watermark {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .hero__visual {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
     padding: 0;
+  }
+
+  .hero__photo {
+    grid-column: 1 / -1;
+    margin-bottom: 4px;
+    border-radius: 24px;
   }
 
   .hero__chip {
     position: static;
-    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
   }
 
   .hero__chip-value {
-    font-size: 1rem;
+    font-size: 0.9rem;
+  }
+
+  .hero__chip-label {
+    font-size: 0.7rem;
   }
 
   .gallery {

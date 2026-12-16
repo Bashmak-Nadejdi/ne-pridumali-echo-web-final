@@ -183,11 +183,16 @@ textarea {
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+  transition: background-color 0.15s, border-color 0.15s, color 0.15s, transform 0.2s, box-shadow 0.2s;
 }
 
 .btn:hover {
   text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.btn:active {
+  transform: translateY(0);
 }
 
 .btn--primary {
@@ -195,8 +200,13 @@ textarea {
   color: #fff;
 }
 
+.btn--primary {
+  box-shadow: 0 8px 20px rgba(58, 99, 160, 0.28);
+}
+
 .btn--primary:hover {
   background: var(--color-primary-dark);
+  box-shadow: 0 12px 26px rgba(58, 99, 160, 0.35);
 }
 
 .btn--glass {
@@ -324,7 +334,13 @@ textarea {
 .project-card:hover,
 .teacher-card:hover {
   transform: translateY(-4px);
+  border-color: var(--color-sky);
   box-shadow: var(--shadow-soft);
+}
+
+::selection {
+  background: var(--color-sky);
+  color: var(--color-navy);
 }
 
 @media (prefers-reduced-motion: reduce) {
