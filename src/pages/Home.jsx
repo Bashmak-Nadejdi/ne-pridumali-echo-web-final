@@ -7,6 +7,7 @@ import Roadmap from '../components/Roadmap.jsx'
 import Orbs from '../components/Orbs.jsx'
 import Marquee from '../components/Marquee.jsx'
 import CountUp from '../components/CountUp.jsx'
+import CodePuzzle from '../components/CodePuzzle.jsx'
 import useParallax from '../hooks/useParallax.js'
 import { useLang } from '../i18n/LanguageContext.jsx'
 import { heroFacts, reasons, gallery } from '../data/home.js'
@@ -63,6 +64,12 @@ const TEXT = {
     ru: 'Нажмите на курс и посмотрите, какие предметы и технологии изучают в этом году.',
     ky: 'Курсту басып, ошол жылы кайсы сабактар жана технологиялар окутуларын көрүңүз.',
     en: 'Click a year to see which subjects and technologies are studied.',
+  },
+  puzzleTitle: { ru: 'Попробуй себя в Java', ky: 'Java тилинде өзүңдү сына', en: 'Try your hand at Java' },
+  puzzleText: {
+    ru: 'Собери программу из перемешанных строк и запусти её. Три уровня, опыт не нужен.',
+    ky: 'Аралаштырылган саптардан программа чогултуп, аны иштет. Үч деңгээл, тажрыйба керек эмес.',
+    en: 'Put the shuffled lines in order and run the program. Three levels, no experience needed.',
   },
   ctaTitle: { ru: 'Приём заявок открыт', ky: 'Арыз кабыл алуу ачык', en: 'Applications are open' },
   ctaText: {
@@ -183,6 +190,16 @@ export default function Home() {
           <Link to="/curriculum" className="home__more">
             {t(ui.allSubjects)} <ArrowRight size={16} aria-hidden="true" />
           </Link>
+        </div>
+      </section>
+
+      <section className="section">
+        <div className="container">
+          <div className="section__head">
+            <h2>{t(TEXT.puzzleTitle)}</h2>
+            <p>{t(TEXT.puzzleText)}</p>
+          </div>
+          <CodePuzzle />
         </div>
       </section>
 

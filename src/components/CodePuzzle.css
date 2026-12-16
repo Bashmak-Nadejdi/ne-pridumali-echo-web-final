@@ -1,0 +1,321 @@
+.puzzle {
+  position: relative;
+  overflow: hidden;
+  padding: 32px;
+  border: 1px solid var(--color-border);
+  border-radius: 32px;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.puzzle__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.puzzle__levels {
+  display: flex;
+  gap: 8px;
+  order: 2;
+}
+
+.puzzle__dot {
+  width: 36px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--color-border);
+  transition: background 0.3s;
+}
+
+.puzzle__dot--active {
+  background: var(--color-accent);
+}
+
+.puzzle__dot--done {
+  background: var(--color-success);
+}
+
+.puzzle__goal {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.2vw, 1.45rem);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.puzzle__goal span {
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
+.puzzle__board {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  gap: 24px;
+}
+
+.puzzle__label {
+  margin: 0 0 10px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.puzzle__pool {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 8px;
+  min-height: 60px;
+}
+
+.puzzle__line,
+.puzzle__placed {
+  padding: 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.puzzle__line {
+  padding: 9px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-bg);
+  font-size: 0.85rem;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  animation: puzzle-pop 0.3s ease-out backwards;
+}
+
+.puzzle__line:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 18px rgba(58, 99, 160, 0.15);
+}
+
+.puzzle__line code,
+.puzzle__placed code {
+  font-family: var(--font-code);
+  font-variant-ligatures: none;
+  white-space: pre;
+}
+
+.puzzle__editor {
+  min-height: 220px;
+  margin: 0;
+  padding: 16px 0;
+  border-radius: 18px;
+  background: var(--color-code-bg);
+  color: #e6edf6;
+  font-size: 0.85rem;
+  list-style: none;
+  overflow-x: auto;
+}
+
+.puzzle__placeholder {
+  padding: 60px 20px;
+  color: #6b778c;
+  text-align: center;
+  font-family: var(--font-main);
+}
+
+.puzzle__row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 2px 16px;
+  animation: puzzle-pop 0.25s ease-out;
+}
+
+.puzzle__row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.puzzle__row--error {
+  background: rgba(198, 40, 40, 0.28);
+  box-shadow: inset 3px 0 0 #ff6b6b;
+}
+
+.puzzle__num {
+  width: 18px;
+  flex-shrink: 0;
+  color: #4b5970;
+  font-family: var(--font-code);
+  text-align: right;
+  user-select: none;
+}
+
+.puzzle__placed {
+  color: inherit;
+}
+
+/* Подсветка синтаксиса */
+.puzzle__tok--keyword { color: #c792ea; }
+.puzzle__tok--string { color: #c3e88d; }
+.puzzle__tok--number { color: #f78c6c; }
+.puzzle__tok--type { color: #ffcb6b; }
+.puzzle__tok--func { color: #82aaff; }
+
+.puzzle__line .puzzle__tok--keyword { color: #8e44ad; }
+.puzzle__line .puzzle__tok--string { color: #2e7d32; }
+.puzzle__line .puzzle__tok--number { color: #d35400; }
+.puzzle__line .puzzle__tok--type { color: #b7791f; }
+.puzzle__line .puzzle__tok--func { color: #2f6fd6; }
+
+:root[data-theme='dark'] .puzzle__line .puzzle__tok--keyword { color: #c792ea; }
+:root[data-theme='dark'] .puzzle__line .puzzle__tok--string { color: #c3e88d; }
+:root[data-theme='dark'] .puzzle__line .puzzle__tok--number { color: #f78c6c; }
+:root[data-theme='dark'] .puzzle__line .puzzle__tok--type { color: #ffcb6b; }
+:root[data-theme='dark'] .puzzle__line .puzzle__tok--func { color: #82aaff; }
+
+.puzzle__output {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  background: #0b2a1c;
+  color: #6fcf97;
+  font-family: var(--font-code);
+  font-size: 0.85rem;
+  animation: puzzle-pop 0.35s ease-out;
+}
+
+.puzzle__prompt {
+  color: #6ea8fe;
+}
+
+.puzzle__output strong {
+  margin-top: 6px;
+  font-family: var(--font-main);
+}
+
+.puzzle__error {
+  margin: 12px 0 0;
+  color: var(--color-error);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.puzzle--error .puzzle__editor {
+  animation: puzzle-shake 0.4s;
+}
+
+.puzzle__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.puzzle__actions .btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.puzzle--done {
+  padding: 56px 32px;
+  text-align: center;
+}
+
+.puzzle__done-emoji {
+  margin: 0 0 8px;
+  font-size: 3.5rem;
+  animation: puzzle-pop 0.5s ease-out;
+}
+
+.puzzle--done .muted {
+  max-width: 520px;
+  margin: 0 auto 24px;
+}
+
+.puzzle__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Конфетти */
+.confetti {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.confetti span {
+  position: absolute;
+  top: -12px;
+  left: var(--x);
+  width: 9px;
+  height: 14px;
+  border-radius: 2px;
+  background: hsl(calc(var(--i) * 47), 80%, 60%);
+  transform: rotate(var(--r));
+  animation: confetti-fall 1.8s ease-in calc(var(--i) * 30ms) forwards;
+}
+
+@keyframes confetti-fall {
+  to {
+    transform: translateY(520px) rotate(calc(var(--r) + 540deg));
+    opacity: 0;
+  }
+}
+
+@keyframes puzzle-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+}
+
+@keyframes puzzle-shake {
+  20%, 60% { transform: translateX(-6px); }
+  40%, 80% { transform: translateX(6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti {
+    display: none;
+  }
+
+  .puzzle__line,
+  .puzzle__row,
+  .puzzle__output,
+  .puzzle--error .puzzle__editor {
+    animation: none;
+  }
+}
+
+@media (max-width: 800px) {
+  .puzzle {
+    padding: 22px 16px;
+    border-radius: 24px;
+  }
+
+  .puzzle__board {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .puzzle__editor {
+    font-size: 0.75rem;
+  }
+
+  .puzzle__line {
+    font-size: 0.78rem;
+  }
+}
